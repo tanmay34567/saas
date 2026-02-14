@@ -20,7 +20,7 @@ export default function UserDetailPage() {
     const fetchUser = async () => {
         try {
             const users = await getUsers();
-            const foundUser = users.find(u => u.id === Number(params.id));
+            const foundUser = users.find((u: User) => u.id === Number(params.id));
             setUser(foundUser || null);
         } catch (err) {
             console.error(err);
