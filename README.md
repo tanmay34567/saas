@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Squid — Next.js Landing + Dashboard
 
-## Getting Started
+A Next.js App Router project that includes:
 
-First, run the development server:
+- A pixel-styled landing page and marketing pages
+- A simple dashboard experience protected by localStorage auth
+
+## Setup
+
+### Prerequisites
+
+- Node.js (recommended: Node 18+)
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Run (dev)
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If `3000` is busy, Next.js will auto-pick another port and print it in the terminal.
 
-## Learn More
+## Features Checklist
 
-To learn more about Next.js, take a look at the following resources:
+### Landing / Marketing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [x] Home page (`/`) with background grid lines + blurred ellipses
+- [x] Pricing page (`/pricing`) with monthly/yearly toggle
+- [x] FAQ page (`/faq`) responsive layout (2-column on desktop)
+- [x] Login (`/login`) + Register (`/register`) screens
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Dashboard (localStorage auth)
 
-## Deploy on Vercel
+- [x] Protected routes: `/dashboard/*` redirects to `/login` when not logged in
+- [x] Sidebar navigation (Overview / Users / Settings)
+- [x] Logout clears `currentUser` and redirects to `/login`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Dashboard Overview (`/dashboard`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Total users count (derived from JSONPlaceholder users)
+- [x] Derived status cards (companies, email domains, websites)
+- [x] Loading skeleton state
+- [x] Error state + retry
+
+### Users (`/dashboard/user`)
+
+- [x] List view (cards)
+- [x] Search by name/email
+- [x] Sort A–Z / Z–A
+- [x] Client-side pagination
+- [x] User detail modal (shows full user info from API)
+
+### Settings (`/dashboard/settings`)
+
+- [x] Basic profile form (display name + email)
+- [x] Theme toggle (light/dark)
+- [x] Persist profile + theme in `localStorage`
+
+## Screenshots
+
+Add screenshots to `public/` (or a `/screenshots` folder) and link them here.
+
+- Landing
+  - `![Landing](./public/screenshots/landing.png)`
+- Dashboard Overview
+  - `![Dashboard Overview](./public/screenshots/dashboard.png)`
+- Users + Modal
+  - `![Users](./public/screenshots/users.png)`
+  - `![User Modal](./public/screenshots/user-modal.png)`
+- Settings
+  - `![Settings](./public/screenshots/settings.png)`
+
+## Decisions / Tradeoffs
+
+- **Auth**: uses `localStorage` (`currentUser`) instead of a real auth provider. This keeps setup simple, but is not production-grade.
+- **User data**: dashboard uses `https://jsonplaceholder.typicode.com/users` for demo data.
+- **UI approach**: landing pages are largely pixel-positioned (design-export style). This preserves the design closely, but is less responsive/maintainable than a fully componentized layout.
+- **Theme**: toggles the `dark` class on `<html>` and persists `theme` in localStorage. Some pages are intentionally dark-first.

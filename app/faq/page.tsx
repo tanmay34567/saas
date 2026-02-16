@@ -1,131 +1,89 @@
-import Link from 'next/link';
+import Link from "next/link";
+
+function FaqRow({
+  question,
+  expanded,
+  answer,
+}: {
+  question: string;
+  expanded?: boolean;
+  answer?: string;
+}) {
+  return (
+    <div
+      className={
+        "w-full rounded-lg bg-[#18181C] hover:bg-[#222228] transition-colors " +
+        (expanded ? "p-4" : "h-11")
+      }
+    >
+      <div className="flex items-center justify-between gap-4 px-4 py-3">
+        <span className="text-[14px] leading-[20px] text-white">
+          {question}
+        </span>
+
+        <div className="w-4 h-4 flex items-center justify-center text-white">
+          {expanded ? (
+            <div className="w-[14px] h-[2px] bg-white rounded-[3px]" />
+          ) : (
+            <div className="relative w-[14px] h-[14px]">
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] bg-white rounded-[3px]" />
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-white rounded-[3px]" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {expanded ? (
+        <>
+          <div className="h-px bg-[#404047] mx-4" />
+          <p className="px-4 pt-3 text-[14px] leading-[28px] text-[#9E9E9E]">
+            {answer}
+          </p>
+        </>
+      ) : null}
+    </div>
+  );
+}
 
 export default function FAQ() {
-    return (
-        <main className="relative w-[1520.83px] h-[712px] bg-[#000000] mx-auto overflow-hidden text-white font-poppins selection:bg-purple-500 selection:text-white">
+  return (
+    <main className="w-full min-h-screen bg-[#000000] text-white font-poppins selection:bg-purple-500 selection:text-white">
+      <div className="mx-auto w-full max-w-6xl px-6 py-10">
+        <Link
+          href="/"
+          className="inline-flex text-[#9E9E9E] hover:text-white transition-colors"
+        >
+          ← Back to Home
+        </Link>
 
-            {/* Title "Frequently Asked Questions" - Corrected spelling */}
-            <h1 className="absolute w-[666px] h-[80px] left-[164px] top-[89px] font-semibold text-[48px] leading-[80px] text-center text-white">
-                Frequently Asked Questions
-            </h1>
+        <h1 className="mt-8 text-center font-semibold text-[48px] leading-[56px] md:text-[56px] md:leading-[64px]">
+          Frequently Asked
+          <br />
+          Questions
+        </h1>
 
-            {/* --- Left Column --- */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="flex flex-col gap-3">
+            <FaqRow question="How to use this template?" />
+            <FaqRow question="What is your refund policy?" />
+            <FaqRow question="How to Use this Template?" />
+            <FaqRow question="Best web design agency ever is?" />
+            <FaqRow question="How can i order web design services?" />
+          </div>
 
-            {/* Item 1: How to use this template? */}
-            <div className="absolute w-[540px] h-[44px] left-[165px] top-[211px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">How to use this template?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[500px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 2: What is your refund policy? */}
-            <div className="absolute w-[540px] h-[44px] left-[165px] top-[269px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">What is your refund policy?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[500px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 3: How to Use this Template? (Duplicate per dump) */}
-            <div className="absolute w-[540px] h-[44px] left-[165px] top-[327px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">How to Use this Template?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[500px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 4: Best web design agency ever is? */}
-            <div className="absolute w-[540px] h-[44px] left-[165px] top-[385px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">Best web design agency ever is?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[500px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 5: How can i order web design services? */}
-            <div className="absolute w-[540px] h-[44px] left-[165px] top-[443px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">How can i order web design services?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[500px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-
-            {/* --- Right Column --- */}
-
-            {/* Item 1: What are your shipping rates? */}
-            <div className="absolute w-[540px] h-[44px] left-[735px] top-[211px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">What are your shipping rates?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[507px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 2: How can I track my order? */}
-            <div className="absolute w-[540px] h-[44px] left-[735px] top-[269px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">How can I track my order?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[507px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 3: I received the wrong item, what do I do? */}
-            <div className="absolute w-[540px] h-[44px] left-[735px] top-[327px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">I received the wrong item, what do I do?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[507px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 4: What are benefits of this template? */}
-            <div className="absolute w-[540px] h-[44px] left-[735px] top-[385px] bg-[#18181C] rounded-[5px] cursor-pointer hover:bg-[#222228] transition-colors">
-                <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">What are benefits of this template?</span>
-                {/* Plus Icon */}
-                <div className="absolute left-[507px] top-[15px] w-[14px] h-[14px] flex items-center justify-center">
-                    <div className="absolute w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                    <div className="absolute w-[2px] h-[14px] bg-white rounded-[3px]"></div>
-                </div>
-            </div>
-
-            {/* Item 5: How promote the product? (Expanded) */}
-            <div className="absolute w-[540px] h-[170px] left-[735px] top-[443px] bg-[#18181C] rounded-[5px] transition-colors">
-                <div className="absolute w-[540px] h-[44px] top-0 left-0 cursor-pointer">
-                    <span className="absolute left-[28px] top-[12px] font-normal text-[14px] leading-[20px] text-white">How promote the product?</span>
-                    {/* Minus Icon */}
-                    <div className="absolute left-[507px] top-[21px] w-[14px] h-[2px] bg-white rounded-[3px]"></div>
-                </div>
-
-                {/* Divider Line */}
-                <div className="absolute w-[493px] h-[1px] left-[28px] top-[49px] bg-[#404047]"></div>
-
-                {/* Answer Text */}
-                <p className="absolute left-[28px] top-[63px] w-[493px] h-[83px] font-normal text-[14px] leading-[28px] text-[#9E9E9E]">
-                    A good design is not only aesthetically pleasing, but also functional. It should be able to solve the problem good design is not only aesthetically pleasing, but also functional.
-                </p>
-            </div>
-
-            {/* Back to Home Link */}
-            <Link href="/" className="absolute top-8 left-8 text-[#9E9E9E] hover:text-white transition-colors">
-                ← Back to Home
-            </Link>
-
-        </main>
-    );
+          <div className="flex flex-col gap-3">
+            <FaqRow question="What are your shipping rates?" />
+            <FaqRow question="How can I track my order?" />
+            <FaqRow question="I received the wrong item, what do I do?" />
+            <FaqRow question="What are benefits of this template?" />
+            <FaqRow
+              question="How promote the product?"
+              expanded
+              answer="A good design is not only aesthetically pleasing, but also functional. It should be able to solve the problem good design is not only aesthetically pleasing, but also functional."
+            />
+          </div>
+        </div>
+      </div>
+    </main>
+  );
 }

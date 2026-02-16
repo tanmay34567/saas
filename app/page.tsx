@@ -10,29 +10,175 @@ export default function Home() {
          ========================================= */}
 
       {/* Grid Lines (1-13) */}
-      {[107, 218.47, 329.94, 441.41, 552.88, 664.35, 775.83, 887.3, 998.77, 1110.24, 1221.71, 1333].map((left, i) => (
-        <div
-          key={i}
-          className="absolute top-[-4px] w-[1px] h-[851px]"
-          style={{
-            left: `${left}px`,
-            background: 'linear-gradient(180deg, #404047 0%, rgba(64, 64, 71, 0) 65.45%)'
-          }}
-        />
-      ))}
-      {/* Line 13 specifically 773px high in CSS dump? Keeping consistent with loop or manual if needed. 
-           Dump says Line 13 is 773px height. The loop covers 12 lines. 
-           Let's add the 13th manually if needed or just use the loop logic for simplicity if visual difference is negligible.
-           Wait, loop has 12 items. 13th is 1333px. Added it to array.
-           Correction: The 13th line in dump has height 773px, others 851px. Adjusting logic.
-       */}
+      {[107, 218.47, 329.94, 441.41, 552.88, 664.35, 775.83, 887.3, 998.77, 1110.24, 1221.71].map(
+        (left, i) => (
+          <div
+            key={i}
+            className="absolute top-[-4px] w-[1px] h-[851px]"
+            style={{
+              left: `${left}px`,
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 65.45%)",
+            }}
+          />
+        ),
+      )}
       <div
         className="absolute top-[-4px] w-[1px] h-[773px]"
         style={{
-          left: '1333px',
-          background: 'linear-gradient(180deg, #404047 0%, rgba(64, 64, 71, 0) 65.45%)'
+          left: "1333px",
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 65.45%)",
         }}
       />
+
+      {/* Blurred Ellipses */}
+      <div className="absolute left-[1223px] top-[303px] w-[96px] h-[96px] pointer-events-none">
+        <svg
+          width="136"
+          height="136"
+          viewBox="0 0 136 136"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute -left-[20px] -top-[20px]"
+        >
+          <g filter="url(#filter0_f_408_1327)">
+            <circle cx="68" cy="68" r="48" fill="url(#paint0_radial_408_1327)" />
+          </g>
+          <defs>
+            <filter
+              id="filter0_f_408_1327"
+              x="0"
+              y="0"
+              width="136"
+              height="136"
+              filterUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="BackgroundImageFix"
+                result="shape"
+              />
+              <feGaussianBlur
+                stdDeviation="10"
+                result="effect1_foregroundBlur_408_1327"
+              />
+            </filter>
+            <radialGradient
+              id="paint0_radial_408_1327"
+              cx="0"
+              cy="0"
+              r="1"
+              gradientTransform="matrix(3.99998 101.2 -1153.96 1014.13 61.2 13.1999)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#494955" />
+              <stop offset="1" stopColor="#141414" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div className="absolute left-[656px] top-[70px] w-[64px] h-[64px] pointer-events-none">
+        <svg
+          width="104"
+          height="104"
+          viewBox="0 0 104 104"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute -left-[20px] -top-[20px]"
+        >
+          <g filter="url(#filter0_f_408_1328)">
+            <circle cx="52" cy="52" r="32" fill="url(#paint0_radial_408_1328)" />
+          </g>
+          <defs>
+            <filter
+              id="filter0_f_408_1328"
+              x="0"
+              y="0"
+              width="104"
+              height="104"
+              filterUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="BackgroundImageFix"
+                result="shape"
+              />
+              <feGaussianBlur
+                stdDeviation="10"
+                result="effect1_foregroundBlur_408_1328"
+              />
+            </filter>
+            <radialGradient
+              id="paint0_radial_408_1328"
+              cx="0"
+              cy="0"
+              r="1"
+              gradientTransform="matrix(2.66666 67.4667 -769.307 676.085 47.4667 15.4666)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#494955" />
+              <stop offset="1" stopColor="#141414" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div className="absolute left-[122px] top-[400px] w-[130px] h-[130px] pointer-events-none">
+        <svg
+          width="190"
+          height="190"
+          viewBox="0 0 190 190"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute -left-[30px] -top-[30px]"
+        >
+          <g filter="url(#filter0_f_408_1329)">
+            <circle cx="95" cy="95" r="65" fill="url(#paint0_radial_408_1329)" />
+          </g>
+          <defs>
+            <filter
+              id="filter0_f_408_1329"
+              x="0"
+              y="0"
+              width="190"
+              height="190"
+              filterUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="BackgroundImageFix"
+                result="shape"
+              />
+              <feGaussianBlur
+                stdDeviation="15"
+                result="effect1_foregroundBlur_408_1329"
+              />
+            </filter>
+            <radialGradient
+              id="paint0_radial_408_1329"
+              cx="0"
+              cy="0"
+              r="1"
+              gradientTransform="matrix(5.41665 137.042 -1562.65 1373.3 85.7917 20.7916)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#494955" />
+              <stop offset="1" stopColor="#141414" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
 
       {/* Gradients */}
       {/* Subtract */}
