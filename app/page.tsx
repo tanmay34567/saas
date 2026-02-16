@@ -3,182 +3,36 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="relative w-[1520.83px] h-[4942px] bg-[#000000] mx-auto overflow-hidden text-white font-poppins selection:bg-purple-500 selection:text-white">
+    <main className="relative w-[1440px] h-[4942px] bg-[#000000] mx-auto overflow-hidden text-white font-poppins selection:bg-purple-500 selection:text-white">
 
-      {/* =========================================
+      {/* ========================================= 
           1. BACKGROUND LINES & GRADIENTS
          ========================================= */}
 
       {/* Grid Lines (1-13) */}
-      {[107, 218.47, 329.94, 441.41, 552.88, 664.35, 775.83, 887.3, 998.77, 1110.24, 1221.71].map(
-        (left, i) => (
-          <div
-            key={i}
-            className="absolute top-[-4px] w-[1px] h-[851px]"
-            style={{
-              left: `${left}px`,
-              background:
-                "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 65.45%)",
-            }}
-          />
-        ),
-      )}
+      {[107, 218.47, 329.94, 441.41, 552.88, 664.35, 775.83, 887.3, 998.77, 1110.24, 1221.71, 1333].map((left, i) => (
+        <div
+          key={i}
+          className="absolute top-[-4px] w-[1px] h-[851px]"
+          style={{
+            left: `${left}px`,
+            background: 'linear-gradient(180deg, #404047 0%, rgba(64, 64, 71, 0) 65.45%)'
+          }}
+        />
+      ))}
+      {/* Line 13 specifically 773px high in CSS dump? Keeping consistent with loop or manual if needed. 
+           Dump says Line 13 is 773px height. The loop covers 12 lines. 
+           Let's add the 13th manually if needed or just use the loop logic for simplicity if visual difference is negligible.
+           Wait, loop has 12 items. 13th is 1333px. Added it to array.
+           Correction: The 13th line in dump has height 773px, others 851px. Adjusting logic.
+       */}
       <div
         className="absolute top-[-4px] w-[1px] h-[773px]"
         style={{
-          left: "1333px",
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 65.45%)",
+          left: '1333px',
+          background: 'linear-gradient(180deg, #404047 0%, rgba(64, 64, 71, 0) 65.45%)'
         }}
       />
-
-      {/* Blurred Ellipses */}
-      <div className="absolute left-[1223px] top-[303px] w-[96px] h-[96px] pointer-events-none">
-        <svg
-          width="136"
-          height="136"
-          viewBox="0 0 136 136"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute -left-[20px] -top-[20px]"
-        >
-          <g filter="url(#filter0_f_408_1327)">
-            <circle cx="68" cy="68" r="48" fill="url(#paint0_radial_408_1327)" />
-          </g>
-          <defs>
-            <filter
-              id="filter0_f_408_1327"
-              x="0"
-              y="0"
-              width="136"
-              height="136"
-              filterUnits="userSpaceOnUse"
-              colorInterpolationFilters="sRGB"
-            >
-              <feFlood floodOpacity="0" result="BackgroundImageFix" />
-              <feBlend
-                mode="normal"
-                in="SourceGraphic"
-                in2="BackgroundImageFix"
-                result="shape"
-              />
-              <feGaussianBlur
-                stdDeviation="10"
-                result="effect1_foregroundBlur_408_1327"
-              />
-            </filter>
-            <radialGradient
-              id="paint0_radial_408_1327"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientTransform="matrix(3.99998 101.2 -1153.96 1014.13 61.2 13.1999)"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#494955" />
-              <stop offset="1" stopColor="#141414" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="absolute left-[656px] top-[70px] w-[64px] h-[64px] pointer-events-none">
-        <svg
-          width="104"
-          height="104"
-          viewBox="0 0 104 104"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute -left-[20px] -top-[20px]"
-        >
-          <g filter="url(#filter0_f_408_1328)">
-            <circle cx="52" cy="52" r="32" fill="url(#paint0_radial_408_1328)" />
-          </g>
-          <defs>
-            <filter
-              id="filter0_f_408_1328"
-              x="0"
-              y="0"
-              width="104"
-              height="104"
-              filterUnits="userSpaceOnUse"
-              colorInterpolationFilters="sRGB"
-            >
-              <feFlood floodOpacity="0" result="BackgroundImageFix" />
-              <feBlend
-                mode="normal"
-                in="SourceGraphic"
-                in2="BackgroundImageFix"
-                result="shape"
-              />
-              <feGaussianBlur
-                stdDeviation="10"
-                result="effect1_foregroundBlur_408_1328"
-              />
-            </filter>
-            <radialGradient
-              id="paint0_radial_408_1328"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientTransform="matrix(2.66666 67.4667 -769.307 676.085 47.4667 15.4666)"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#494955" />
-              <stop offset="1" stopColor="#141414" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="absolute left-[122px] top-[400px] w-[130px] h-[130px] pointer-events-none">
-        <svg
-          width="190"
-          height="190"
-          viewBox="0 0 190 190"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute -left-[30px] -top-[30px]"
-        >
-          <g filter="url(#filter0_f_408_1329)">
-            <circle cx="95" cy="95" r="65" fill="url(#paint0_radial_408_1329)" />
-          </g>
-          <defs>
-            <filter
-              id="filter0_f_408_1329"
-              x="0"
-              y="0"
-              width="190"
-              height="190"
-              filterUnits="userSpaceOnUse"
-              colorInterpolationFilters="sRGB"
-            >
-              <feFlood floodOpacity="0" result="BackgroundImageFix" />
-              <feBlend
-                mode="normal"
-                in="SourceGraphic"
-                in2="BackgroundImageFix"
-                result="shape"
-              />
-              <feGaussianBlur
-                stdDeviation="15"
-                result="effect1_foregroundBlur_408_1329"
-              />
-            </filter>
-            <radialGradient
-              id="paint0_radial_408_1329"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientTransform="matrix(5.41665 137.042 -1562.65 1373.3 85.7917 20.7916)"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#494955" />
-              <stop offset="1" stopColor="#141414" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
 
       {/* Gradients */}
       {/* Subtract */}
@@ -263,43 +117,226 @@ export default function Home() {
 
       {/* Visual Mockup - Rectangle 6 */}
       <div className="absolute w-[866px] h-[553px] left-[287px] top-[551px] bg-[#131415] rounded-[28px] flex items-center justify-center shadow-2xl overflow-hidden border border-[#222228]">
-        {/* Rectangle 40 */}
+        {/* Rectangle 40 - Sidebar */}
         <div className="absolute w-[246px] h-[460px] left-[53px] top-[43px] bg-[#222228] rounded-[20px] flex flex-col items-center py-8 gap-4">
-          {/* Logo Placeholder */}
-          <div className="w-8 h-8 mb-4">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" clipRule="evenodd" d="M16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0ZM12.8 19.2C12.8 20.9673 14.2327 22.4 16 22.4C17.7673 22.4 19.2 20.9673 19.2 19.2V12.8C19.2 11.0327 17.7673 9.6 16 9.6C14.2327 9.6 12.8 11.0327 12.8 12.8V19.2Z" fill="#8054FF" fillOpacity="0.5" />
+          {/* Logo Icon */}
+          <div className="w-12 h-12 mb-2 bg-[#2A2A2E] rounded-[12px] flex items-center justify-center">
+            <svg width="41" height="33" viewBox="0 0 41 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M38.6885 19.9414C35.7245 17.0666 30.8972 17.1435 27.9288 20.1105L25.7447 22.2936L23.6091 20.1589L27.6673 16.1025C31.1543 12.6171 31.1543 6.94436 27.6673 3.459L26.8258 2.61786C25.1339 0.92899 22.8884 0 20.5 0C18.1116 0 15.8639 0.92899 14.1764 2.61786L13.3349 3.459C9.84791 6.94436 9.84791 12.6171 13.3349 16.1025L17.3931 20.1589L15.2574 22.2936L12.9855 20.0227C11.5024 18.5403 9.55568 17.8001 7.60675 17.8001C5.65782 17.8001 3.71109 18.5403 2.22797 20.0227C0.790997 21.4612 0 23.3697 0 25.4012C0 27.4327 0.790997 29.3411 2.22797 30.7775C3.66275 32.2116 5.57213 33 7.60675 33C9.64137 33 11.5507 32.2116 12.9855 30.7775L15.2574 28.5066L17.5843 30.8368C18.3621 31.6142 19.3948 32.0447 20.4956 32.0447C21.5964 32.0447 22.6313 31.6164 23.4091 30.8389L25.7447 28.5044L27.9288 30.6874C29.3965 32.1545 31.352 32.9627 33.4328 32.9627C35.5136 32.9627 37.2867 32.2138 38.6885 30.8565C40.1782 29.4114 41 27.4722 41 25.399C41 23.3258 40.1782 21.3865 38.6885 19.9414ZM9.87867 27.6698C9.27224 28.276 8.46586 28.6076 7.60675 28.6076C6.74764 28.6076 5.94126 28.2738 5.33483 27.6698C4.7284 27.0659 4.39443 26.2577 4.39443 25.399C4.39443 24.5403 4.7284 23.7343 5.33483 23.1281C5.94126 22.522 6.74764 22.1881 7.60675 22.1881C8.46586 22.1881 9.27224 22.522 9.87867 23.1281L12.1506 25.399L9.87867 27.6698ZM20.4978 27.5381L19.7156 26.7562L18.3621 25.4012L20.4758 23.2862L20.6516 23.4202L22.6313 25.399L20.4934 27.5359L20.4978 27.5381ZM21.9875 15.5688L20.5022 17.0534L16.4439 12.9971C14.6708 11.2247 14.6708 8.33895 16.4439 6.56442L17.2855 5.72328C18.1446 4.86457 19.2871 4.39019 20.5022 4.39019C21.7173 4.39019 22.8598 4.86237 23.7189 5.72328L24.5604 6.56442C26.3336 8.33675 26.3336 11.2225 24.5604 12.9971L21.9875 15.5688ZM35.63 27.705C35.0258 28.2914 34.2348 28.5813 33.4328 28.5813C32.5715 28.5813 31.7014 28.2474 31.0378 27.5842L28.8538 25.4012L31.0378 23.2182C32.3188 21.9378 34.3798 21.8829 35.63 23.0952C36.2606 23.7057 36.6078 24.5249 36.6078 25.4012C36.6078 26.2775 36.2606 27.0966 35.63 27.7072V27.705Z"
+                fill="white"
+              />
             </svg>
           </div>
 
-          {/* 5 Rows */}
+          {/* Search/Input Bar - Group 116 */}
+          <div className="w-[146px] h-[20px] mb-3 flex flex-row items-center gap-2.5">
+            {/* Rectangle 53 - Left Icon */}
+            <div className="w-[20px] h-[20px] bg-[#313139] rounded-[5px]" />
+
+            {/* Group 107 - Text Lines Container */}
+            <div className="flex flex-col gap-1.5">
+              {/* Top row with two elements */}
+              <div className="flex flex-row gap-1.5">
+                <div className="w-[74px] h-[6px] bg-[#313139] rounded-[33px]" />
+                <div className="w-[24px] h-[6px] bg-[#313139] rounded-[33px]" />
+              </div>
+              {/* Bottom row with two elements */}
+              <div className="flex flex-row gap-1.5">
+                <div className="w-[36px] h-[6px] bg-[#313139] rounded-[33px]" />
+                <div className="w-[24px] h-[6px] bg-[#313139] rounded-[33px]" />
+              </div>
+            </div>
+          </div>
+
+          {/* 5 Menu Rows */}
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="flex flex-row items-center w-[200px] h-[32px] gap-3 opacity-50">
-              <div className="w-8 h-8 rounded-[8px] bg-[#333338]" />
-              <div className="flex flex-col gap-1.5">
-                <div className="w-[100px] h-2 bg-[#333338] rounded-full" />
-                <div className="w-[60px] h-2 bg-[#333338] rounded-full" />
+            <div key={i} className="flex flex-row items-center w-[210px] h-[36px] opacity-30 gap-3">
+              <div className="w-8 h-8 rounded-[6px] bg-[#2A2A2E]" />
+              <div className="flex flex-col gap-1">
+                <div className="w-[100px] h-2.5 bg-[#2A2A2E] rounded-full" />
+                <div className="w-[60px] h-2 bg-[#2A2A2E] rounded-full" />
               </div>
             </div>
           ))}
 
-          {/* Bottom Avatar */}
-          <div className="mt-auto flex flex-col items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-[#18181C] border border-[#333] flex items-center justify-center overflow-hidden">
-              <img src="/images/alisa_logo.svg" className="w-full h-full object-cover opacity-80" alt="avatar" />
+          {/* Bottom Avatar Section */}
+          <div className="mt-auto flex flex-col items-center gap-2.5">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 border-2 border-[#2A2A2E] flex items-center justify-center overflow-hidden shadow-lg">
+              <img src="/images/alisa_logo.svg" className="w-full h-full object-cover" alt="avatar" />
             </div>
-            <div className="w-[80px] h-2 bg-[#333338] rounded-full" />
+            <div className="flex flex-col items-center gap-1.5">
+              <div className="w-[100px] h-2 bg-[#2A2A2E] rounded-full opacity-70" />
+              <div className="w-[80px] h-2 bg-[#2A2A2E] rounded-full opacity-50" />
+            </div>
           </div>
         </div>
 
-        {/* Rectangle 43 */}
-        <div className="absolute w-[231px] h-[217px] left-[327px] top-[43px] bg-[#222228] rounded-[20px]"></div>
+        {/* Rectangle 43 - Circular Progress Card */}
+        <div className="absolute w-[231px] h-[217px] left-[327px] top-[43px] bg-[#222228] rounded-[20px] flex flex-col items-center p-5">
+          {/* Header - Group 113 */}
+          <div className="w-[192px] h-[20px] flex justify-between items-start mb-4">
+            {/* Group 107 */}
+            <div className="w-[106px] h-[20px] flex flex-col gap-1.5">
+              <div className="w-[80px] h-[6px] bg-[#2A2A2E] rounded-full" />
+              <div className="flex gap-1.5">
+                <div className="w-[40px] h-[6px] bg-[#2A2A2E] rounded-full" />
+                <div className="w-[20px] h-[6px] bg-[#2A2A2E] rounded-full" />
+              </div>
+            </div>
+            {/* Rectangle 53 - Right Icon */}
+            <div className="w-[20px] h-[20px] bg-[#313139] rounded-[5px]" />
+          </div>
 
-        {/* Rectangle 44 */}
-        <div className="absolute w-[231px] h-[217px] left-[327px] top-[286px] bg-[#222228] rounded-[20px]"></div>
+          {/* Circular Progress */}
+          <div className="relative w-full flex items-center justify-center mt-2">
+            <svg width="192" height="155" viewBox="0 0 192 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Background Ring */}
+              <path d="M151 99.5C151 130.146 126.146 155 95.5 155C64.8541 155 40 130.146 40 99.5C40 68.8541 64.8541 44 95.5 44C126.146 44 151 68.8541 151 99.5Z" fill="#313139" />
 
-        {/* Rectangle 45 */}
-        <div className="absolute w-[230px] h-[328px] left-[586px] top-[43px] bg-[#222228] rounded-[20px]"></div>
+              {/* Inner Background Ring */}
+              <path d="M141.742 99.5C141.742 125.038 121.038 145.742 95.5 145.742C69.9618 145.742 49.2424 125.038 49.2424 99.5C49.2424 73.9618 69.9618 53.2576 95.5 53.2576C121.038 53.2576 141.742 73.9618 141.742 99.5Z" fill="#222228" />
+
+              {/* Gradient Progress Arc */}
+              <path d="M95.5001 154.575C65.1279 154.575 40.4258 129.872 40.4258 99.5001C40.4258 69.1279 65.1279 44.4258 95.5001 44.4258C125.872 44.4258 150.575 69.1279 150.575 99.5001C150.575 101.78 148.72 103.635 146.44 103.635C144.16 103.635 142.305 101.78 142.305 99.5001C142.305 73.7035 121.312 52.7105 95.5153 52.7105C69.7187 52.7105 48.7105 73.7035 48.7105 99.5001C48.7105 125.297 69.7035 146.29 95.5001 146.29C97.7803 146.29 99.6349 148.144 99.6349 150.425C99.6349 152.705 97.7803 154.559 95.5001 154.559V154.575Z" fill="url(#paint0_linear_408_1384)" />
+
+              {/* Inner Circles */}
+              <circle cx="96" cy="99" r="27" fill="#313139" />
+              <circle cx="96" cy="99" r="19" fill="#222228" />
+
+              {/* Header Elements from SVG */}
+              <rect width="74" height="6" rx="3" fill="#313139" />
+              <rect x="82" width="24" height="6" rx="3" fill="#313139" />
+              <rect x="46" y="14" width="24" height="6" rx="3" fill="#313139" />
+              <rect y="14" width="36" height="6" rx="3" fill="#313139" />
+              <rect x="172" width="20" height="20" rx="5" fill="#313139" />
+
+              <defs>
+                <linearGradient id="paint0_linear_408_1384" x1="40.4258" y1="56.9427" x2="154.629" y2="61.9415" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        {/* Rectangle 44 - Bar Chart Card */}
+        <div className="absolute w-[231px] h-[217px] left-[327px] top-[286px] bg-[#222228] rounded-[20px] flex flex-col items-center p-5">
+          {/* Header */}
+          <div className="w-full h-[20px] flex justify-between items-start mb-4">
+            <svg width="192" height="20" viewBox="0 0 192 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="74" height="6" rx="3" fill="#313139" />
+              <rect x="82" width="24" height="6" rx="3" fill="#313139" />
+              <rect x="46" y="14" width="24" height="6" rx="3" fill="#313139" />
+              <rect y="14" width="36" height="6" rx="3" fill="#313139" />
+              <rect x="172" width="20" height="20" rx="5" fill="#313139" />
+            </svg>
+          </div>
+
+          {/* Divider Line */}
+          <div className="w-full mb-6 opacity-20">
+            <svg width="192" height="1" viewBox="0 0 192 1" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="4.37114e-08" y1="0.5" x2="192" y2="0.500017" stroke="#313139" />
+            </svg>
+          </div>
+
+          {/* Bar Chart */}
+          <div className="w-full px-2">
+            <svg width="172" height="94" viewBox="0 0 172 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Background Tracks */}
+              <path d="M19.32 83.68V9.66C19.32 4.32493 14.9951 0 9.66 0C4.32493 0 0 4.32492 0 9.66V83.68C0 89.0151 4.32493 93.34 9.66 93.34C14.9951 93.34 19.32 89.0151 19.32 83.68Z" fill="#313139" />
+              <path d="M49.6999 83.68V9.66C49.6999 4.32493 45.375 0 40.0399 0C34.7048 0 30.3799 4.32492 30.3799 9.66V83.68C30.3799 89.0151 34.7048 93.34 40.0399 93.34C45.375 93.34 49.6999 89.0151 49.6999 83.68Z" fill="#313139" />
+              <path d="M80.08 83.68V9.66C80.08 4.32493 75.7551 0 70.42 0C65.0849 0 60.76 4.32492 60.76 9.66V83.68C60.76 89.0151 65.0849 93.34 70.42 93.34C75.7551 93.34 80.08 89.0151 80.08 83.68Z" fill="#313139" />
+              <path d="M110.46 83.68V9.66C110.46 4.32493 106.135 0 100.8 0C95.4651 0 91.1401 4.32492 91.1401 9.66V83.68C91.1401 89.0151 95.4651 93.34 100.8 93.34C106.135 93.34 110.46 89.0151 110.46 83.68Z" fill="#313139" />
+              <path d="M141.32 83.68V9.66C141.32 4.32493 136.995 0 131.66 0C126.325 0 122 4.32492 122 9.66V83.68C122 89.0151 126.325 93.34 131.66 93.34C136.995 93.34 141.32 89.0151 141.32 83.68Z" fill="#313139" />
+              <path d="M171.75 83.68V9.66C171.75 4.32493 167.425 0 162.09 0C156.755 0 152.43 4.32492 152.43 9.66V83.68C152.43 89.0151 156.755 93.34 162.09 93.34C167.425 93.34 171.75 89.0151 171.75 83.68Z" fill="#313139" />
+
+              {/* Gradient Bars */}
+              <path d="M171.75 83.6701V28.7801C171.75 23.445 167.425 19.1201 162.09 19.1201C156.755 19.1201 152.43 23.4451 152.43 28.7801V83.6701C152.43 89.0052 156.755 93.3301 162.09 93.3301C167.425 93.3301 171.75 89.0052 171.75 83.6701Z" fill="url(#paint0_linear_408_1707)" />
+              <path d="M141 83.5V38.5C141 33.2533 136.747 29 131.5 29C126.253 29 122 33.2533 122 38.5V83.5C122 88.7467 126.253 93 131.5 93C136.747 93 141 88.7467 141 83.5Z" fill="url(#paint1_linear_408_1707)" />
+              <path d="M110 83.5V54.5C110 49.2533 105.747 45 100.5 45C95.2533 45 91 49.2533 91 54.5V83.5C91 88.7467 95.2533 93 100.5 93C105.747 93 110 88.7467 110 83.5Z" fill="url(#paint2_linear_408_1707)" />
+              <path d="M80 83.5V66.5C80 61.2533 75.7467 57 70.5 57C65.2533 57 61 61.2533 61 66.5V83.5C61 88.7467 65.2533 93 70.5 93C75.7467 93 80 88.7467 80 83.5Z" fill="url(#paint3_linear_408_1707)" />
+              <path d="M50 84C50 79.0294 45.9706 75 41 75H40C35.0294 75 31 79.0294 31 84V83.5C31 88.4706 35.0294 92.5 40 92.5H41C45.9706 92.5 50 88.4706 50 83.5V84Z" fill="url(#paint4_linear_408_1707)" />
+
+              <defs>
+                <linearGradient id="paint0_linear_408_1707" x1="163.5" y1="3.00009" x2="193.116" y2="19.2609" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+                <linearGradient id="paint1_linear_408_1707" x1="132.887" y1="15.0978" x2="160.117" y2="32.1472" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+                <linearGradient id="paint2_linear_408_1707" x1="101.887" y1="34.5734" x2="124.225" y2="53.2213" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+                <linearGradient id="paint3_linear_408_1707" x1="71.8867" y1="49.18" x2="88.8168" y2="68.0245" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+                <linearGradient id="paint4_linear_408_1707" x1="41.8867" y1="71.09" x2="48.2512" y2="85.2583" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FF9898" />
+                  <stop offset="1" stopColor="#8054FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        {/* Rectangle 45 - User List Card */}
+        <div className="absolute w-[230px] h-[328px] left-[586px] top-[43px] bg-[#222228] rounded-[20px] flex flex-col items-center p-5">
+          {/* Header */}
+          <div className="w-full h-[20px] flex justify-between items-start mb-6">
+            <svg width="192" height="20" viewBox="0 0 192 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="74" height="6" rx="3" fill="#313139" />
+              <rect x="82" width="24" height="6" rx="3" fill="#313139" />
+              <rect x="46" y="14" width="24" height="6" rx="3" fill="#313139" />
+              <rect y="14" width="36" height="6" rx="3" fill="#313139" />
+              <rect x="172" width="20" height="20" rx="5" fill="#313139" />
+            </svg>
+          </div>
+
+          {/* User List Items */}
+          <div className="flex flex-col w-full gap-4">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="flex flex-col">
+                {/* Row Container - Group 108 */}
+                <div className="w-[192px] h-[54px] flex flex-row items-center justify-between">
+                  {/* Left Side: Avatar + Text */}
+                  <div className="flex flex-row items-center gap-3">
+                    {/* Avatar */}
+                    <div className={`w-[42px] h-[42px] rounded-full flex items-center justify-center bg-gradient-to-br ${i === 0 ? 'from-pink-400 to-red-400' :
+                        i === 1 ? 'from-yellow-400 to-orange-400' :
+                          i === 2 ? 'from-purple-400 to-indigo-400' :
+                            'from-gray-400 to-gray-500'
+                      }`}>
+                      <div className="w-[38px] h-[38px] rounded-full bg-[#2A2A2E] opacity-20" />
+                    </div>
+
+                    {/* Text Group */}
+                    <div className="flex flex-col gap-1.5">
+                      <div className="w-[74px] h-[6px] bg-[#313139] rounded-full" />
+                      <div className="flex gap-1.5">
+                        <div className="w-[36px] h-[6px] bg-[#313139] rounded-full" />
+                        <div className="w-[24px] h-[6px] bg-[#313139] rounded-full" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Status Indicator */}
+                  <div className="w-[24px] h-[6px] bg-[#313139] rounded-full" />
+                </div>
+
+                {/* Divider Line (except for last item) */}
+                {i < 3 && (
+                  <div className="w-[192px] h-[1px] bg-[#313139]" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Rectangle 46 */}
         <div className="absolute w-[230px] h-[103px] left-[586px] top-[397px] bg-[#222228] rounded-[20px]"></div>
